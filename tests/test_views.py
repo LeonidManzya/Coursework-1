@@ -3,7 +3,7 @@ import json
 import pandas as pd
 import pytest
 
-from src.utils import main, read_operations_from_excel
+from src.views import main, read_operations_from_excel
 
 
 def test_main_success(mocker):

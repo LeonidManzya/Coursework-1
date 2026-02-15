@@ -2,6 +2,7 @@ import json
 from datetime import datetime, timedelta
 from functools import wraps
 from typing import Callable, Optional
+from decouple import config
 
 import pandas as pd
 
@@ -99,10 +100,8 @@ def spending_by_category(
 def run_report():
     """Интерактивный запуск отчёта: ввод параметров,
     выполнение, вывод результата."""
-    print("Формирование отчёта о тратах по категории")
-    print("-!" * 40)
 
-    file_path = r"C:\Users\LM\PycharmProjects\PythonProject2\data\operations.xlsx"
+    file_path = config('EXCEL_PATH')
 
     try:
         df = pd.read_excel(file_path)
