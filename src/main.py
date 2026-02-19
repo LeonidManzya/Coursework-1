@@ -1,8 +1,8 @@
 from datetime import datetime
-import views
-import services
-import reports
 
+import reports
+import services
+import views
 
 
 def run_financial_dashboard():
@@ -16,7 +16,6 @@ def run_financial_dashboard():
     except Exception as e:
         print(f"Ошибка при выполнении основного отчёта: {str(e)}\n")
 
-
     try:
         services.main()
     except Exception as e:
@@ -24,11 +23,8 @@ def run_financial_dashboard():
 
     try:
         reports.run_report()
-        print("Отчёт по категории завершён успешно.\n")
     except Exception as e:
         print(f"Ошибка при формировании отчёта по категории: {str(e)}\n")
-
-
 
 
 if __name__ == "__main__":

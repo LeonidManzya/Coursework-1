@@ -55,9 +55,7 @@ def test_invalid_dates_filtered(mocker):
 
 
 def test_empty_excel_file(mocker):
-    mock_data = pd.DataFrame(
-        columns=["Номер карты", "Сумма операции", "Описание", "Дата операции"]
-    )
+    mock_data = pd.DataFrame(columns=["Номер карты", "Сумма операции", "Описание", "Дата операции"])
     mocker.patch("pandas.read_excel", return_value=mock_data)
 
     operations = read_operations_from_excel()
